@@ -1,0 +1,26 @@
+Description: Keep CoreFoundation loaded for its fork handlers
+ Open the image that contains the prepare handler before registering it.
+ Keep the reference for the lifetime of the process.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-15
+
+--- a/CFRuntime.c
++++ b/CFRuntime.c
+@@ -21,4 +21,5 @@
+  * @APPLE_LICENSE_HEADER_END@
+  */
++/* Modified 2026-12-15: Keep CoreFoundation loaded for its fork handlers (APSL 2.0 section 2.2(b)). */
+ 
+ /*	CFRuntime.c
+@@ -934,5 +935,9 @@ void __CFInitialize(void) {
+ 	UInt32 s, r;
+ 	__CFStringGetUserDefaultEncoding(&s, &r); // force the potential setenv to occur early
+-	pthread_atfork(__01121__, NULL, __01123__);
++	Dl_info info;
++	if (dladdr((const void *)__01121__, &info) && info.dli_fname &&
++	    dlopen(info.dli_fname, RTLD_NOLOAD | RTLD_NODELETE | RTLD_LOCAL)) {
++	    pthread_atfork(__01121__, NULL, __01123__);
++	}
+ #endif
+ 

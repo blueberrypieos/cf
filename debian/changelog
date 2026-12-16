@@ -1,3 +1,10 @@
+cf (1153.18+ds1-3) blueberry-pie-os; urgency=medium
+
+  * CoreFoundation stays loaded once a process has loaded it, so fork
+    works after a library that loaded it is closed.
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Tue, 15 Dec 2026 22:05:36 +0000
+
 cf (1153.18+ds1-2) blueberry-pie-os; urgency=medium
 
   * Build-Depend on pietoolchain-host and pietoolchain-sdk.

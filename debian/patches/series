@@ -1,1 +1,2 @@
 0001-arm64-libdispatch-CFMachPort.patch
+0002-keep-CoreFoundation-loaded.patch
